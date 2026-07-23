@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-paper text-ink-900 font-sans antialiased;
+}
+
+::selection {
+  @apply bg-forest-100;
+}
+
+/* Ledger rule texture — used sparingly as a decorative background */
+.ledger-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(27, 36, 30, 0.06) 28px
+  );
+}
+
+/* Signature element: rubber-stamp style status badge */
+.stamp {
+  @apply inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-medium
+    px-2.5 py-1 rounded border-2 select-none;
+  transform: rotate(-1.5deg);
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: none;
+}
+
+.field:focus, select.field:focus, textarea.field:focus {
+  @apply ring-2 ring-forest-500/40 border-forest-500;
+}
+
+.field {
+  @apply w-full border border-ink-200 bg-white rounded-lg px-3 py-2 text-sm text-ink-900
+    placeholder:text-ink-400 transition;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  @apply ring-2 ring-forest-500/50 ring-offset-1 ring-offset-paper;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
